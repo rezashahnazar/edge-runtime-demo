@@ -1,0 +1,6 @@
+{
+  "deno.enable": true,
+  "deno.enablePaths": ["runtime", "workers"],
+  "deno.unstable": false,
+  "deno.config": "./deno.json"
+}

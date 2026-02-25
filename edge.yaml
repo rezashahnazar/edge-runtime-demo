@@ -1,0 +1,25 @@
+server:
+  host: 127.0.0.1
+  port: 8787
+
+runtime:
+  request_timeout_ms: 3000
+  pool_size_per_worker: 2
+
+workers:
+  - name: hello
+    entry: ./workers/hello.ts
+    route_prefix: /hello
+    env:
+      GREETING: Hello from edge runtime
+    permissions:
+      net:
+        - "*"
+
+  - name: time
+    entry: ./workers/time.ts
+    route_prefix: /time
+    env: {}
+    permissions:
+      net:
+        - "*"
